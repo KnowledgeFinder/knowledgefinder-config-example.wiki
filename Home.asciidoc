@@ -14,15 +14,11 @@ project at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[knowledg
 
 = Use this project
 
-For the dataimport you have to replace some values in the
-`data-conf.xml` file of the dataimport configuration. Replace the
-`baseDir="/path/to/xml/files"` with your correct path of the metadata
-files of the example data and `relatedFileUrlPrefix="/path/to/pdf/files"` to the path of the example
-documents.
+Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePrefix="/path/to/your/workspace"` in the field "filePath" with your checkout location.
 
 *data-conf.xml*
 
-[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:;,gutter:,false]
 ----
 <dataSource type="FileDataSource" />
     <document>
@@ -30,21 +26,15 @@ documents.
         <!-- the order of the transformer is the order in which they are executed. 
             The order of the fields are not important -->
         <entity name="file" processor="FileListEntityProcessor"
-            baseDir="/path/to/xml/files"
+            baseDir="/path/to/your/workspace/knowledgefinder-config-example/dataset/metadata"
             fileName=".*xml" rootEntity="false" datasource="null"
-            transformer="de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathRelatedFileTransformer,
-                        de.dlr.knowledgefinderII.dataimport.utils.transformer.GenerateIdTransformer">
+            transformer="de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer">
             <field column="filePath"
-                relatedFileUrlPrefix="/path/to/pdf/files"
-                fileSuffix=".pdf" oldFileSuffix=".xml" />
-            <!-- GenerateIdTransformer -->
-            <field column="id" sourceColName="filePath" generateId="true" />
+                filePrefix="/path/to/your/workspace/knowledgefinder-config-example/dataset/documents"
+                fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
             <!-- import file content -->
             <entity name="metadataImport" processor="XPathEntityProcessor"
                 forEach="/documents/document" url="${file.fileAbsolutePath}"
-                transformer="TemplateTransformer,
-                        script:split,
-                        DateFormatTransformer">
 ----
 
 When using the webservice you have to tell the webservice where to find
