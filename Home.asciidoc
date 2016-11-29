@@ -79,8 +79,7 @@ In the file `webservice.proporties` is where the webservice expects solr
 and may username and password for solr. The other files give
 restrictions and default values for solr queries. For more information
 see
-link:Administration-Documentation[Liferay
-Webservice - Administration Documentation]
+https://github.com/KnowledgeFinder/knowledgefinder-webapp/wiki/Webservice---Configuration[Webservice - Administration Documentation]
 
 = Frontend configuration
 
