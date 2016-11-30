@@ -75,11 +75,25 @@ pdf to parse this for a full text search.
 This project holds the information were the solr server is expected and
 some access control files.
 
-In the file `webservice.proporties` is where the webservice expects solr
-and may username and password for solr. The other files give
-restrictions and default values for solr queries. For more information
-see
-https://github.com/KnowledgeFinder/knowledgefinder-webapp/wiki/Webservice---Configuration[Webservice - Administration Documentation]
+The connection to solr is configured in the file `webservice.proporties` and my look like this: 
+
+*/knowledgefinder-config-example/webservice-config/src/main/resources/webservice.properties*
+
+[source,bash,theme:,Default;,brush:,bash;,gutter:,false]
+----
+##
+## Solr connection
+##
+    solr.scheme=http
+    solr.host=localhost
+    solr.port=8983
+    # solr.username=username
+    # solr.password =password
+    solr.core=solr/example
+----
+
+The other configuration files give restrictions and default values for solr queries. For more information
+see https://github.com/KnowledgeFinder/knowledgefinder-webapp/wiki/Webservice-Configuration[Webservice - Configuration]
 
 = Frontend configuration
 
