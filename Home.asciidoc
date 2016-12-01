@@ -101,8 +101,19 @@ Here you can find the required files for the frontend configuration.
 No changes are needed.
 
 In the file `server.properties` is where liferay expects the webservice
-and which urls should be called to access it. The file
-`resultListConfig.json` contains information which attributes should be
+and which urls should be called to access it.
+
+*knowledgefinder-config-example/frontend-config/src/main/resources/server.properties*
+
+[source,theme:,Default;,brush:,bash;,gutter:,false]
+----
+host=http://localhost:8080
+url=/api/jsonws/KnowledgeFinderWebservice.knowledgefinder/
+urlDocuments=get-documents/
+urlNodes=get-nodes/
+----
+
+The file `resultListConfig.json` contains information which attributes should be
 displayed in the result set, how many results should displayed per site
 and which sorts are available. The file `detailedViewConfig.json`
 contains which attributes should be displayed when clicking on "more
