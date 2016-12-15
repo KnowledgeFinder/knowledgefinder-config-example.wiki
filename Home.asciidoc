@@ -39,8 +39,8 @@ Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePr
 
 When using the webservice you have to tell the webservice where to find
 solr, edit the file `webservice.properties` and set the correct values.
-If you have an own Frontend theme you can use the css classed by setting
-the css classes in the file `facetFilterConfig.json` of the frontend
+If you have your own frontend theme you can use the css classed by setting
+the css classes in the file `facetFilterConfig.json` of the portlet
 configuration.
 
 = Example Data
@@ -95,15 +95,15 @@ The connection to solr is configured in the file `webservice.proporties` and my 
 The other configuration files give restrictions and default values for solr queries. For more information
 see https://github.com/KnowledgeFinder/knowledgefinder-webapp/wiki/Webservice-Configuration[Webservice - Configuration]
 
-= Frontend configuration
+= Portlet configuration
 
-Here you can find the required files for the frontend configuration.
+Here you can find the required files for the portlet configuration.
 No changes are needed.
 
 In the file `server.properties` is where liferay expects the webservice
 and which urls should be called to access it.
 
-*knowledgefinder-config-example/frontend-config/src/main/resources/server.properties*
+*knowledgefinder-config-example/portlet-config/src/main/resources/server.properties*
 
 [source,theme:,Default;,brush:,bash;,gutter:,false]
 ----
