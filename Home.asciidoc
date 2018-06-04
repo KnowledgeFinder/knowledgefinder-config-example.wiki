@@ -9,9 +9,6 @@ In the first section is described how to configure it on your system.
 The other parts should give you a deeper understanding of how this
 configuration works.
 
-Currently all configurations of this project are embedded in the main
-project at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[knowledgefinder-core]
-
 = Use this project
 
 Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePrefix="/path/to/your/workspace"` in the field "filePath" with your checkout location.
@@ -48,27 +45,64 @@ configuration.
 This part supplies 5 papers and there corresponding metadata in xml
 format.
 
-= Dataimport configuration
+= Solr configuration
 
-. This part of the project provides the configuration needed to index the
-example data.
-. Important for the dataimport are the files `data-conf.xml` and
+* This part of the project provides an example solr configuration to work with the
+example data and the transformer provided by the utils in knowledgefinder-dataimport.
+* Important for the dataimport are the files `data-conf.xml` and
 `schema.xml`.
-. The `schema.xml` file describe how solr should store the
+* The `schema.xml` file describe how solr should store the
 data (see: http://wiki.apache.org/solr/SchemaXml).
-. In the `data-conf.xml` is described how data should import in the
+* In the `data-conf.xml` is described how data should import in the
 schema (see: http://wiki.apache.org/solr/DataImportHandler[wiki.apache.org/solr/DataImportHandler]). 
 The example configuration use a __FileDataSource__. The used _EntityProcessors_ are __FileListEntityProcesor__,
 _XPathEntityProcessor_ and __CustomeTikaEntityProcessor__.
-. The _FileListEntityProcessor_ find all xml files in the given directory
+* The _FileListEntityProcessor_ find all xml files in the given directory
 to give the information where to find the files to the other processors.
 Furthermore he invokes some transformes to compute the ID of the entry
 and the path to the related pdf document.
-. The _XPathEntityProcessor_ gets the metadata from the xml file and match
+* The _XPathEntityProcessor_ gets the metadata from the xml file and match
 them to the schema. It invokes transformers to get a proper java date
 object and split some comma separated strings to a list.
-. In the end the _CustomTikaEtityProcessor_ gives solr the content of the
-pdf to parse this for a full text search.
+* In the end the _CustomTikaEtityProcessor_ gives solr the content of the
+pdf to parse this for a full text search. The list of the file formats supported by Apache Tikka can be found in the https://tika.apache.org/1.18/formats.html[Tika documentation]
+
+== Adding an attribute to the Full-Text Search
+
+The default field used by Solr is defined in the file `solrconfig.xml`. In this case "full_text_search" is used as "default field(df)" for searching
+
+*solrconfig.xml*
+
+[source,xml, theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<requestHandler name="/select" class="solr.SearchHandler">
+        <lst name="defaults">
+            ...
+            <str name="df">full_text_search</str>
+            ...
+        </lst>
+...
+</requestHandler>
+----
+
+Thus we have to define a copy of the attribute (p.e. description) into
+this field:
+
+*schema.xml*
+
+[source,xml, theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<fields>
+    ...
+    <copyField source="description" dest="full_text_search" />
+    ...
+</fields>
+...
+----
+
+Now the configuration has to be reloaded inorder to regenerate the index 
 
 = Webservice configuration
 
