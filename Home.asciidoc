@@ -20,7 +20,7 @@ Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePr
 <dataSource type="FileDataSource" />
     <document>
         <!-- the same transformers need to be defined for all entities -->
-        <!-- the order of the transformer is the order in which they are executed. 
+        <!-- the order of the transformer is the order in which they are executed.
             The order of the fields are not important -->
         <entity name="file" processor="FileListEntityProcessor"
             baseDir="/path/to/your/workspace/knowledgefinder-config-example/dataset/metadata"
@@ -52,9 +52,9 @@ example data and the transformer provided by the utils in knowledgefinder-dataim
 * Important for the dataimport are the files `data-conf.xml` and
 `schema.xml`.
 * The `schema.xml` file describe how solr should store the
-data (see: http://wiki.apache.org/solr/SchemaXml).
+data (see: https://lucene.apache.org/solr/guide/7_0/overview-of-documents-fields-and-schema-design.html#overview-of-documents-fields-and-schema-design[Schema File]).
 * In the `data-conf.xml` is described how data should import in the
-schema (see: http://wiki.apache.org/solr/DataImportHandler[wiki.apache.org/solr/DataImportHandler]). 
+schema (see: https://lucene.apache.org/solr/guide/7_0/uploading-structured-data-store-data-with-the-data-import-handler.html#configuring-dih[Data Import Handler]).
 The example configuration use a __FileDataSource__. The used _EntityProcessors_ are __FileListEntityProcesor__,
 _XPathEntityProcessor_ and __CustomeTikaEntityProcessor__.
 * The _FileListEntityProcessor_ find all xml files in the given directory
@@ -102,14 +102,14 @@ this field:
 ...
 ----
 
-Now the configuration has to be reloaded inorder to regenerate the index 
+Now the configuration has to be reloaded inorder to regenerate the index
 
 = Webservice configuration
 
 This project holds the information were the solr server is expected and
 some access control files.
 
-The connection to solr is configured in the file `webservice.proporties` and my look like this: 
+The connection to solr is configured in the file `webservice.proporties` and my look like this:
 
 */knowledgefinder-config-example/webservice-config/src/main/resources/webservice.properties*
 
